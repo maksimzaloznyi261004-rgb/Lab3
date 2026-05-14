@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музична школа "Гармонія" — Лабораторна №3</title>
+    <style>
+        
+        :root {
+            --color-primary: #2D0040;
+            --color-accent: #9B59B6;
+            --color-bg: #fdfbff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--color-bg);
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            padding: 20px;
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-areas: 
+                "header"
+                "nav"
+                "content"
+                "sidebar"
+                "footer";
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background: var(--color-accent);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 8px;
+            animation: expandIn 0.6s both;
+        }
+
+        @keyframes expandIn {
+            0% { transform: scaleY(0); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(7) { animation-delay: 0.7s; }
+        .gallery-item:nth-child(8) { animation-delay: 0.8s; }
+        .gallery-item:nth-child(9) { animation-delay: 0.9s; }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: 2fr 1fr;
+                grid-template-areas: "content sidebar";
+            }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery { grid-template-columns: repeat(3, 1fr); }
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(9) { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Музична школа "Гармонія"</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Головна</a></li>
+                <li><a href="#">Курси</a></li>
+                <li><a href="#">Галерея</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grid-container">
+        <article class="content">
+            <h2>Професійне навчання музиці</h2>
+            <p>Ми відкриваємо двері у світ мистецтва для кожного.</p>
+            
+            <section class="gallery">
+                <div class="gallery-item">1. Рояль</div>
+                <div class="gallery-item">2. Гітара</div>
+                <div class="gallery-item">3. Скрипка</div>
+                <div class="gallery-item">4. Саксофон</div>
+                <div class="gallery-item">5. Вокал</div>
+                <div class="gallery-item">6. Флейта</div>
+                <div class="gallery-item">7. Барабани</div>
+                <div class="gallery-item">8. Віолончель</div>
+                <div class="gallery-item">9. Синтезатор</div>
+            </section>
+        </article>
+
+        <aside class="sidebar">
+            <h3>Останні новини</h3>
+            <p>Відкрито набір на вокал!</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Музична школа "Гармонія". Варіант 13.</p>
+    </footer>
+
+</body>
+</html>
